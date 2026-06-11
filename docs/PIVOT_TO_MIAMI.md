@@ -16,10 +16,6 @@ the game map; remaining LA content must be retired.
   grade). `main_menu.gd` `PLAY_SCENE` now points here.
 
 ## TODO for the swarm (please pick up)
-- **Stop building LA.** Retire LA scenes: `los_angeles_streamed.tscn`,
-  `los_angeles.tscn`, `districts/{downtown_la,hollywood,venice_beach}.tscn`,
-  `hero_downtown.tscn`, and any LA-specific tooling/captures — they now reference
-  deleted data.
 - **Build Miami districts.** More Vice City areas: Ocean Drive detail, Star Island,
   the causeways, Little Havana, Coconut Grove, the port. Same pipeline:
   `fetch_district.py --name <area> --bbox S W N E` (origin defaults to Miami now).

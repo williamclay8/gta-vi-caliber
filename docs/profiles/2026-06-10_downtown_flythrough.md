@@ -3,8 +3,8 @@
 Baseline capture for the M3 streaming work, taken before any tiling/LOD/
 impostor systems exist, so later changes have an honest "before".
 
-- **Scene:** `res://scenes/world/districts/downtown_la.tscn` (199 extruded
-  OSM buildings, 901 road ribbons, untextured greybox materials)
+- **Scene:** retired pre-pivot downtown district scene (199 extruded OSM
+  buildings, 901 road ribbons, untextured greybox materials)
 - **Harness:** `godot --path game --resolution 1280x720 --script res://tests/benchmark.gd`
   — 120 warmup frames, then a 900-frame deterministic two-lap camera path
   (350 m-radius high orbit at 150 m, then 120 m-radius street pass at 12 m).

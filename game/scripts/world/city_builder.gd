@@ -14,7 +14,7 @@ const UP: Vector3 = Vector3.UP
 ## turquoise, mint, coral, lavender…) balanced by cream/white so a block reads as
 ## a real Deco streetscape, not a candy box. building_color() picks per building
 ## so neighbours differ. This is the post-pivot Miami look (see vice-city-pivot);
-## the old sun-bleached LA earth tones were retired here.
+## the old sun-bleached earth tones were retired here.
 const WALL_PALETTE: Array[Color] = [
 	Color(0.97, 0.62, 0.70),  # flamingo pink
 	Color(0.40, 0.82, 0.80),  # turquoise

@@ -8,7 +8,7 @@ extends Node3D
 ## tilted Beach plane dives below sea level toward the city) and works purely
 ## in parent-local coordinates: FloatingOrigin shifts top-level scene nodes,
 ## so children ride along and nothing here ever computes a world-absolute
-## position (see the re-anchor note in venice_beach.gd). The waterline is the
+## position (see the Miami South Beach scene anchor). The waterline is the
 ## Ground's west edge at local x -1200 (scene-local -21249); the city facades
 ## begin ~30 m further east, so the palm row threads the strip between them.
 

@@ -7,7 +7,7 @@ extends SceneTree
 ## Stills land in /tmp/gta6_beauty/ every ~1.5 s of the move.
 
 const OUT_DIR := "/tmp/gta6_beauty"
-const DEFAULT_SCENE := "res://scenes/world/districts/downtown_la.tscn"
+const DEFAULT_SCENE := "res://scenes/world/miami_south_beach.tscn"
 const WARMUP_FRAMES := 90
 const STILL_INTERVAL_FRAMES := 90
 
@@ -46,7 +46,7 @@ func _start_shot() -> void:
 		seconds = 12.0
 	# Spiral descent: wide high establish → low street-level close on the core.
 	# BEAUTY_CENTER="x,z" recenters the whole move (default 0,0 = downtown);
-	# districts share one projection origin, so e.g. Venice is "-21050,6900".
+	# districts share one projection origin, so shoreline shots can be offset.
 	var center := Vector3.ZERO
 	var center_env := OS.get_environment("BEAUTY_CENTER")
 	if center_env.contains(","):

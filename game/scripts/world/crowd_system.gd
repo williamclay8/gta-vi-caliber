@@ -3,7 +3,7 @@ extends Node3D
 ## network (RoadNetwork built from walkable OSM ways). Same segment-walking model
 ## as traffic, just slower agents on a different graph — the city feels inhabited.
 
-@export_file("*.json") var district_path: String = "res://assets/world/downtown_la.json"
+@export_file("*.json") var district_path: String = "res://assets/world/downtown_miami.json"
 @export var pedestrian_count: int = 90
 @export var speed_min: float = 1.1
 @export var speed_max: float = 1.8

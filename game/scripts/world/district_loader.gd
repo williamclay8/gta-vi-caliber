@@ -19,7 +19,7 @@ const MAX_STREETLIGHTS: int = 60
 const STREETLIGHT_RADIUS_M: float = 250.0
 
 ## res:// path to the district JSON (OSM-derived, ODbL).
-@export_file("*.json") var district_path: String = "res://assets/world/downtown_la.json"
+@export_file("*.json") var district_path: String = "res://assets/world/downtown_miami.json"
 ## Build collision for buildings. Off speeds up pure-visual previews.
 @export var build_collision: bool = true
 ## Spawn streetlight poles along roads (toggled at night by TimeOfDay).

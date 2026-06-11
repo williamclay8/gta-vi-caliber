@@ -2,7 +2,7 @@
 """Rebuild the district manifest (game/assets/world/districts.json) from every
 district JSON present, computing each district's offset from the shared world
 origin. Run after fetching new districts so the streamer picks them up — adding
-LA coverage becomes pure data, no code changes.
+Miami coverage becomes pure data, no code changes.
 
 Usage:  tools/osm/build_manifest.py
 """

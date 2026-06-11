@@ -5,7 +5,7 @@ extends Node3D
 ## follows authored road paths, like most open-world ambient traffic. Heavy graph
 ## math lives in RoadNetwork (tested); this node only animates proxies.
 
-@export_file("*.json") var district_path: String = "res://assets/world/downtown_la.json"
+@export_file("*.json") var district_path: String = "res://assets/world/downtown_miami.json"
 @export var car_count: int = 40
 @export var speed_min: float = 8.0
 @export var speed_max: float = 16.0

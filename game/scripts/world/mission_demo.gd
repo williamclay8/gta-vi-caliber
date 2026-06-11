@@ -9,7 +9,7 @@ var _mission: MissionObjectives
 
 func _ready() -> void:
 	_mission = MissionObjectives.new(
-		"Welcome to LA",
+		"Welcome to Miami",
 		[
 			{"id": "a", "text": "Reach the first marker"},
 			{"id": "b", "text": "Reach the second marker"}

@@ -8,8 +8,8 @@ OSM tags into plain numbers; projection to local meters happens in-engine
 (scripts/world/geo_projection.gd) so it stays unit-testable.
 
 Usage:
-    tools/osm/fetch_district.py --name downtown_la \\
-        --bbox 34.0470 -118.2570 34.0540 -118.2480
+    tools/osm/fetch_district.py --name downtown_miami \\
+        --bbox 25.7710 -80.1955 25.7795 -80.1860
 
 Output: game/assets/world/<name>.json   (OSM data © OpenStreetMap contributors, ODbL)
 """
@@ -169,7 +169,7 @@ def normalize(raw: dict, world_origin: dict | None = None) -> dict:
         "lon": round(sum(lons) / len(lons), 7),
     }
     # The engine projects every district against ONE shared world origin so all
-    # districts sit at correct real-world offsets in a single seamless LA map
+    # districts sit at correct real-world offsets in a single seamless Miami map
     # (a streamer can then page them in/out). Defaults to the downtown anchor.
     origin = world_origin if world_origin else centroid
     return {
@@ -189,7 +189,7 @@ def normalize(raw: dict, world_origin: dict | None = None) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--name", required=True, help="district id, e.g. downtown_la")
+    ap.add_argument("--name", required=True, help="district id, e.g. downtown_miami")
     ap.add_argument(
         "--bbox",
         nargs=4,
@@ -205,7 +205,7 @@ def main() -> int:
         type=float,
         default=list(WORLD_ORIGIN),
         metavar=("LAT", "LON"),
-        help="shared projection origin for the whole LA map (default: downtown anchor)",
+        help="shared projection origin for the whole Miami map (default: downtown anchor)",
     )
     args = ap.parse_args()
 

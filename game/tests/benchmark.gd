@@ -1,11 +1,12 @@
 extends SceneTree
-## Deterministic rendering benchmark (M3): flies a fixed camera path over the
-## downtown district and captures frame statistics. Needs a renderer — run
+## Deterministic rendering benchmark (M3): flies a fixed camera path over
+## downtown Miami and captures frame statistics. Needs a renderer — run
 ## WITHOUT --headless:
 ##   godot --path game --script res://tests/benchmark.gd
 ## Results: printed + written to /tmp/gta6_benchmark.md for docs/profiles/.
 
-const SCENE := "res://scenes/world/districts/downtown_la.tscn"
+const DistrictLoaderScript := preload("res://scripts/world/district_loader.gd")
+const DISTRICT_PATH := "res://assets/world/downtown_miami.json"
 const OUT_PATH := "/tmp/gta6_benchmark.md"
 const WARMUP_FRAMES := 120
 const MEASURE_FRAMES := 900
@@ -25,7 +26,16 @@ var _draw_calls_peak := 0.0
 
 
 func _initialize() -> void:
-	change_scene_to_file(SCENE)
+	var scene := Node3D.new()
+	scene.name = "BenchmarkDowntownMiami"
+	var district := Node3D.new()
+	district.name = "District"
+	district.set_script(DistrictLoaderScript)
+	district.set("district_path", DISTRICT_PATH)
+	district.set("place_player", false)
+	scene.add_child(district)
+	root.add_child(scene)
+	current_scene = scene
 
 
 func _process(delta: float) -> bool:

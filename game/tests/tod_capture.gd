@@ -1,5 +1,5 @@
 extends SceneTree
-## Headed visual proof for the time-of-day cycle: boots the downtown district,
+## Headed visual proof for the time-of-day cycle: boots Miami South Beach,
 ## snaps the clock to four key hours and saves a screenshot of each. Needs a
 ## renderer — run WITHOUT --headless:
 ##   godot --path game --script res://tests/tod_capture.gd
@@ -25,7 +25,7 @@ var _anchor := Vector3.ZERO
 
 
 func _initialize() -> void:
-	change_scene_to_file("res://scenes/world/districts/downtown_la.tscn")
+	change_scene_to_file("res://scenes/world/miami_south_beach.tscn")
 
 
 func _process(_delta: float) -> bool:
@@ -52,13 +52,22 @@ func _process(_delta: float) -> bool:
 
 
 func _set_hour(hour: float) -> void:
-	var tod := current_scene.get_node_or_null("TimeOfDay")
-	if tod == null:
-		push_error("tod_capture: no TimeOfDay node in district scene")
-		quit(1)
-		return
-	tod.set("paused", true)
-	tod.call("set_hour", hour)
+	var cycle := root.find_child("DayNightCycle", true, false)
+	if cycle == null:
+		cycle = root.find_child("DayNight", true, false)
+	if cycle != null and cycle.has_method("set_time_of_day"):
+		if "day_length_seconds" in cycle:
+			cycle.set("day_length_seconds", 0.0)
+		cycle.call("set_time_of_day", hour)
+	else:
+		var tod := current_scene.get_node_or_null("TimeOfDay")
+		if tod != null and tod.has_method("set_hour"):
+			tod.set("paused", true)
+			tod.call("set_hour", hour)
+		else:
+			push_error("tod_capture: no time-of-day controller in scene")
+			quit(1)
+			return
 	var lamps := get_nodes_in_group("streetlight")
 	var lit := 0
 	for lamp in lamps:

@@ -179,7 +179,7 @@ func _phase_exit_car() -> void:
 
 func _to_district() -> void:
 	_next("district_load")
-	change_scene_to_file("res://scenes/world/districts/downtown_la.tscn")
+	change_scene_to_file("res://scenes/world/miami_south_beach.tscn")
 
 
 func _next(phase: String) -> void:

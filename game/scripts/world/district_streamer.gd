@@ -3,7 +3,7 @@ extends Node3D
 ## manifest. Each district's geometry is already authored in shared world
 ## coordinates (every district projects against the same origin), so loading one
 ## is just instancing a DistrictLoader pointed at its JSON — it lands at its true
-## position automatically. This is the M3 foundation that lets the whole of LA
+## position automatically. This is the M3 foundation that lets the whole of Miami
 ## exist without loading every tile at once.
 ##
 ## Decision logic is in Streaming.resolve (tested); this node only applies it.

@@ -3,12 +3,12 @@ extends SceneTree
 ## Renders a scene at a chosen resolution from a free camera so building/material
 ## quality can be judged without streaming pop-in or the third-person rig.
 ## Run WITHOUT --headless (needs the GPU):
-##   SCENE=res://scenes/world/districts/downtown_la.tscn \
+##   SCENE=res://scenes/world/miami_south_beach.tscn \
 ##   CAMPOS=80,14,90 CAMLOOK=0,40,0 TOD=16 RES=1920x1080 \
 ##   SHOT=/tmp/hero.png godot --path game --script res://tests/hero_capture.gd
 ##
 ## Env vars (all optional):
-##   SCENE   res:// path           (default downtown_la)
+##   SCENE   res:// path           (default Miami South Beach)
 ##   CAMPOS  "x,y,z" camera pos    (default 90,16,110)
 ##   CAMLOOK "x,y,z" look target   (default 0,35,0)
 ##   TOD     hour 0-24             (force time of day if a DayNightCycle exists)
@@ -26,7 +26,7 @@ func _initialize() -> void:
 	DisplayServer.window_set_size(res)
 	var scene := OS.get_environment("SCENE")
 	if scene == "":
-		scene = "res://scenes/world/districts/downtown_la.tscn"
+		scene = "res://scenes/world/miami_south_beach.tscn"
 	change_scene_to_file(scene)
 
 
