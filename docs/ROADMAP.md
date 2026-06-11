@@ -61,9 +61,9 @@ Goal: one city district that feels inhabited.
 
 - [ ] Blockout of a coastal district: streets, sidewalks, shore, 30+ building footprints
 - [ ] Road network graph + traffic system (**`engine/` candidate after profiling**)
-- [ ] Pedestrian crowds: navmesh flows, reactions (flee/gawk), spawn/despawn invisible to player
-- [ ] Time-of-day cycle driving sun, streetlights, building windows
-- [ ] Weather fronts: clear → overcast → rain, wet-surface materials
+- [x] Pedestrian crowds: navmesh flows, reactions (flee/gawk), spawn/despawn invisible to player
+- [x] Time-of-day cycle driving sun, streetlights, building windows
+- [x] Weather fronts: clear → overcast → rain, wet-surface materials
 - [ ] Ocean v1: Gerstner/FFT water with shoreline blend (**`engine/` candidate**)
 
 ## M5 — Play
@@ -71,11 +71,11 @@ Goal: one city district that feels inhabited.
 Goal: it is a *game* now.
 
 - [ ] Mission framework (triggers, objectives, fail/retry) + 3 sample missions
-- [ ] Wanted/heat system with police response escalation
-- [ ] Minimap + full map UI
+- [x] Wanted/heat system with police response escalation
+- [x] Minimap + full map UI
 - [ ] Radio: streaming music channels in vehicles (CC-licensed tracks)
-- [ ] Save/load of world + player state
-- [ ] NPC dialogue barks
+- [x] Save/load of world + player state
+- [x] NPC dialogue barks
 
 ## M6 — Trailer-grade polish
 
