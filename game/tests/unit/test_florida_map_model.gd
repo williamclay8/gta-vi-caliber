@@ -37,8 +37,7 @@ func test_key_islands_scale_size_and_position() -> bool:
 	var base_position: Vector2 = FloridaMapModel.KEY_ISLANDS[0]["position"]
 	var base_size: Vector2 = FloridaMapModel.KEY_ISLANDS[0]["size"]
 	return (
-		islands[0]["position"] == base_position * scale
-		and islands[0]["size"] == base_size * scale
+		islands[0]["position"] == base_position * scale and islands[0]["size"] == base_size * scale
 	)
 
 
@@ -53,7 +52,10 @@ func test_landmarks_scale_positions() -> bool:
 	var scale := 1.75
 	var landmarks := FloridaMapModel.landmarks(scale)
 	var base: Vector2 = FloridaMapModel.LANDMARKS[0]["position"]
-	return landmarks.size() == FloridaMapModel.LANDMARKS.size() and landmarks[0]["position"] == base * scale
+	return (
+		landmarks.size() == FloridaMapModel.LANDMARKS.size()
+		and landmarks[0]["position"] == base * scale
+	)
 
 
 func test_landmarks_have_known_kinds() -> bool:
