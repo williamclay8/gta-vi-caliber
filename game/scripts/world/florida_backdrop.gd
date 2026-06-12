@@ -221,7 +221,9 @@ func _build_key_islands() -> void:
 		)
 
 
-func _ellipse_outline(centre: Vector2, size: Vector2, rotation: float, steps: int) -> PackedVector2Array:
+func _ellipse_outline(
+	centre: Vector2, size: Vector2, rotation: float, steps: int
+) -> PackedVector2Array:
 	var points := PackedVector2Array()
 	var basis := Transform2D(rotation, centre)
 	for i in range(steps):
@@ -250,7 +252,11 @@ func _build_routes() -> void:
 		uvs.append_array(geo["uvs"])
 		for i in geo["indices"] as PackedInt32Array:
 			idx.append(offset + i)
-	_add_flat_mesh("StateCauseways", {"vertices": verts, "normals": norms, "indices": idx, "uvs": uvs}, _road_mat)
+	_add_flat_mesh(
+		"StateCauseways",
+		{"vertices": verts, "normals": norms, "indices": idx, "uvs": uvs},
+		_road_mat
+	)
 
 
 func _build_bridges() -> void:
@@ -723,7 +729,12 @@ func _build_city_accents() -> void:
 
 
 func _add_premium_tower(
-	parent: Node, xz: Vector2, footprint: float, height: float, rng: RandomNumberGenerator, index: int
+	parent: Node,
+	xz: Vector2,
+	footprint: float,
+	height: float,
+	rng: RandomNumberGenerator,
+	index: int
 ) -> void:
 	var base := MeshInstance3D.new()
 	base.name = "OriginalPremiumTower"
